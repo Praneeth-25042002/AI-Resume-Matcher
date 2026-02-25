@@ -1,0 +1,36 @@
+from fastapi import FastAPI
+from pydantic import BaseModel
+import openai
+import os
+
+openai.api_key = os.getenv("OPENAI_API_KEY")
+
+app = FastAPI()
+
+class ResumeRequest(BaseModel):
+    resume: str
+    jd: str
+
+@app.post("/analyze")
+def analyze(req: ResumeRequest):
+    prompt = f"""
+    Compare the resume and job description.
+
+    Resume:
+    {req.resume}
+
+    Job Description:
+    {req.jd}
+
+    Return:
+    1. Match percentage
+    2. Missing skills
+    3. Improvement suggestions
+    """
+
+    response = openai.ChatCompletion.create(
+        model="gpt-4o-mini",
+        messages=[{"role": "user", "content": prompt}]
+    )
+
+    return {"analysis": response.choices[0].message.content}

@@ -1,0 +1,21 @@
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.RestTemplate;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api")
+public class ResumeController {
+
+    @PostMapping("/match")
+    public Map<?, ?> match(@RequestBody Map<String, String> payload) {
+
+        RestTemplate restTemplate = new RestTemplate();
+        String pythonServiceUrl = "http://localhost:8000/analyze";
+
+        return restTemplate.postForObject(
+                pythonServiceUrl,
+                payload,
+                Map.class
+        );
+    }
+}

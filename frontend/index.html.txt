@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Resume Matcher</title>
+</head>
+<body>
+<h2>AI Resume & JD Matcher</h2>
+
+<textarea id="resume" rows="8" cols="60" placeholder="Paste Resume"></textarea><br><br>
+<textarea id="jd" rows="8" cols="60" placeholder="Paste Job Description"></textarea><br><br>
+
+<button onclick="analyze()">Analyze</button>
+
+<pre id="output"></pre>
+
+<script>
+async function analyze() {
+  const response = await fetch("http://localhost:8080/api/match", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      resume: document.getElementById("resume").value,
+      jd: document.getElementById("jd").value
+    })
+  });
+
+  const data = await response.json();
+  document.getElementById("output").innerText =
+    JSON.stringify(data, null, 2);
+}
+</script>
+</body>
+</html>
